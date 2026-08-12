@@ -1,0 +1,45 @@
+﻿@model HealthcareMVC.Models.PrescriptionVM
+
+@{
+    ViewData["Title"] = "Prescription Details";
+}
+
+<h2>Prescription Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Prescription Id</th>
+        <td>@Model.PrescriptionId</td>
+    </tr>
+
+    <tr>
+        <th>Appointment Id</th>
+        <td>@Model.AppointmentId</td>
+    </tr>
+
+    <tr>
+        <th>Medicine Name</th>
+        <td>@Model.MedicineName</td>
+    </tr>
+
+    <tr>
+        <th>Dosage</th>
+        <td>@Model.Dosage</td>
+    </tr>
+
+    <tr>
+        <th>Duration</th>
+        <td>@Model.Duration</td>
+    </tr>
+
+    <tr>
+        <th>Instructions</th>
+        <td>@Model.Instructions</td>
+    </tr>
+
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.PrescriptionId" class="btn btn-warning">Edit</a>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

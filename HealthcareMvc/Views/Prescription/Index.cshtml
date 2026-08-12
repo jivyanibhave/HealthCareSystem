@@ -1,0 +1,78 @@
+﻿@model IEnumerable<HealthcareMVC.DTOs.Prescription.PrescriptionResponseDto>
+
+@{
+    ViewData["Title"] = "Prescription List";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Prescription List</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Add New Prescription
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Prescription ID</th>
+                <th>Appointment ID</th>
+                <th>Medicine Name</th>
+                <th>Dosage</th>
+                <th>Duration</th>
+                <th>Instructions</th>
+                <th width="220">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.PrescriptionId</td>
+                        <td>@item.AppointmentId</td>
+                        <td>@item.MedicineName</td>
+                        <td>@item.Dosage</td>
+                        <td>@item.Duration</td>
+                        <td>@item.Instructions</td>
+
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@item.PrescriptionId"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.PrescriptionId"
+                               class="btn btn-info btn-sm text-white">
+                                Details
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.PrescriptionId"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-danger">
+                        No Prescription Records Found.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+
+</div>

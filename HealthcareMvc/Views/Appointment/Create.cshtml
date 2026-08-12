@@ -1,0 +1,50 @@
+﻿@model HealthcareMVC.Models.AppointmentVM
+
+@{
+    ViewData["Title"] = "Create Appointment";
+}
+
+<h2>Create Appointment</h2>
+
+<form asp-action="Create">
+
+    <div class="mb-3">
+        <label asp-for="PatientId" class="form-label"></label>
+        <input asp-for="PatientId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DoctorId" class="form-label"></label>
+        <input asp-for="DoctorId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AppointmentDate" class="form-label"></label>
+        <input asp-for="AppointmentDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AppointmentTime" class="form-label"></label>
+        <input asp-for="AppointmentTime" type="time" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label"></label>
+        <input asp-for="Status" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Reason" class="form-label"></label>
+        <input asp-for="Reason" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Remarks" class="form-label"></label>
+        <textarea asp-for="Remarks" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</form>

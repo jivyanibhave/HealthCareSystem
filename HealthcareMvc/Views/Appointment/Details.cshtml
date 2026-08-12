@@ -1,0 +1,50 @@
+﻿@model HealthcareMVC.Models.AppointmentVM
+
+@{
+    ViewData["Title"] = "Appointment Details";
+}
+
+<h2>Appointment Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Patient Id</th>
+        <td>@Model.PatientId</td>
+    </tr>
+
+    <tr>
+        <th>Doctor Id</th>
+        <td>@Model.DoctorId</td>
+    </tr>
+
+    <tr>
+        <th>Date</th>
+        <td>@Model.AppointmentDate.ToShortDateString()</td>
+    </tr>
+
+    <tr>
+        <th>Time</th>
+        <td>@Model.AppointmentTime</td>
+    </tr>
+
+    <tr>
+        <th>Status</th>
+        <td>@Model.Status</td>
+    </tr>
+
+    <tr>
+        <th>Reason</th>
+        <td>@Model.Reason</td>
+    </tr>
+
+    <tr>
+        <th>Remarks</th>
+        <td>@Model.Remarks</td>
+    </tr>
+
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.AppointmentId" class="btn btn-warning">Edit</a>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

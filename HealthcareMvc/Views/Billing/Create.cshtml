@@ -1,0 +1,120 @@
+﻿@model HealthcareMVC.DTOs.Billing.CreateBillingVMDto
+
+@{
+    ViewData["Title"] = "Create Billing";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3>Create Billing</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PatientId" class="form-label"></label>
+                        <input asp-for="PatientId" class="form-control" />
+                        <span asp-validation-for="PatientId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="AppointmentId" class="form-label"></label>
+                        <input asp-for="AppointmentId" class="form-control" />
+                        <span asp-validation-for="AppointmentId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ConsultationFee" class="form-label"></label>
+                        <input asp-for="ConsultationFee" class="form-control fee" id="ConsultationFee" />
+                        <span asp-validation-for="ConsultationFee" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="MedicineFee" class="form-label"></label>
+                        <input asp-for="MedicineFee" class="form-control fee" id="MedicineFee" />
+                        <span asp-validation-for="MedicineFee" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="LabFee" class="form-label"></label>
+                        <input asp-for="LabFee" class="form-control fee" id="LabFee" />
+                        <span asp-validation-for="LabFee" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Discount" class="form-label"></label>
+                        <input asp-for="Discount" class="form-control fee" id="Discount" />
+                        <span asp-validation-for="Discount" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="GST" class="form-label"></label>
+                        <input asp-for="GST" class="form-control fee" id="GST" />
+                        <span asp-validation-for="GST" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="TotalAmount" class="form-label"></label>
+                        <input asp-for="TotalAmount" class="form-control" id="TotalAmount" readonly />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PaymentStatus" class="form-label"></label>
+                        <select asp-for="PaymentStatus" class="form-select">
+                            <option value="Pending">Pending</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Partially Paid">Partially Paid</option>
+                        </select>
+                        <span asp-validation-for="PaymentStatus" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function calculateTotal() {
+
+            let consultation = parseFloat(document.getElementById("ConsultationFee").value) || 0;
+            let medicine = parseFloat(document.getElementById("MedicineFee").value) || 0;
+            let lab = parseFloat(document.getElementById("LabFee").value) || 0;
+            let discount = parseFloat(document.getElementById("Discount").value) || 0;
+            let gst = parseFloat(document.getElementById("GST").value) || 0;
+
+            let total = consultation + medicine + lab - discount + gst;
+
+            document.getElementById("TotalAmount").value = total.toFixed(2);
+        }
+
+        document.querySelectorAll(".fee").forEach(function (item) {
+            item.addEventListener("input", calculateTotal);
+        });
+
+        calculateTotal();
+    </script>
+}

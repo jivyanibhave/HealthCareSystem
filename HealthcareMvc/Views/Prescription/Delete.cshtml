@@ -1,0 +1,48 @@
+﻿@model HealthcareMVC.Models.PrescriptionVM
+
+@{
+    ViewData["Title"] = "Delete Prescription";
+}
+
+<h2>Delete Prescription</h2>
+
+<h4>Are you sure you want to delete this prescription?</h4>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Appointment Id</th>
+        <td>@Model.AppointmentId</td>
+    </tr>
+
+    <tr>
+        <th>Medicine Name</th>
+        <td>@Model.MedicineName</td>
+    </tr>
+
+    <tr>
+        <th>Dosage</th>
+        <td>@Model.Dosage</td>
+    </tr>
+
+    <tr>
+        <th>Duration</th>
+        <td>@Model.Duration</td>
+    </tr>
+
+    <tr>
+        <th>Instructions</th>
+        <td>@Model.Instructions</td>
+    </tr>
+
+</table>
+
+<form asp-action="Delete" method="post">
+
+    <input type="hidden" asp-for="PrescriptionId" />
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+</form>

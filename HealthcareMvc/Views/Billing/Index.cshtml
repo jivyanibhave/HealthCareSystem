@@ -1,0 +1,100 @@
+﻿@model IEnumerable<HealthcareMVC.DTOs.Billing.BillingResponseVMDto>
+
+@{
+    ViewData["Title"] = "Billing List";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Billing List</h2>
+
+        @* <a asp-action="Create" class="btn btn-primary">
+            Add New Billing
+        </a> *@
+
+        <a href="/Billing/Create" class="btn btn-primary">
+            Add New Billing
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient ID</th>
+                <th>Appointment ID</th>
+                <th>Consultation Fee</th>
+                <th>Medicine Fee</th>
+                <th>Lab Fee</th>
+                <th>Discount</th>
+                <th>GST</th>
+                <th>Payment Status</th>
+                <th width="180">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.PatientId</td>
+                        <td>@item.AppointmentId</td>
+                        <td>@item.ConsultationFee</td>
+                        <td>@item.MedicineFee</td>
+                        <td>@item.LabFee</td>
+                        <td>@item.Discount</td>
+                        <td>@item.GST</td>
+
+                        <td>
+                            @if (item.PaymentStatus == "Paid")
+                            {
+                                <span class="badge bg-success">Paid</span>
+                            }
+                            else if (item.PaymentStatus == "Pending")
+                            {
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    @item.PaymentStatus
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@item.AppointmentId"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.AppointmentId"
+                               class="btn btn-info btn-sm text-white">
+                                Details
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.AppointmentId"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="9" class="text-center text-danger">
+                        No Billing Records Found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

@@ -1,0 +1,56 @@
+﻿@model HealthcareMVC.Models.BillingVM
+
+@{
+    ViewData["Title"] = "Billing Details";
+}
+
+<h2>Billing Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Patient Id</th>
+        <td>@Model.PatientId</td>
+    </tr>
+
+    <tr>
+        <th>Consultation Fee</th>
+        <td>@Model.ConsultationFee</td>
+    </tr>
+
+    <tr>
+        <th>Medicine Charge</th>
+        <td>@Model.MedicineFee</td>
+    </tr>
+
+    <tr>
+        <th>Test Charge</th>
+        <td>@Model.LabFee</td>
+    </tr>
+
+    <tr>
+        <th>Other Charge</th>
+        <td>@Model.Discount</td>
+    </tr>
+
+    <tr>
+        <th>Total Amount</th>
+        <td>@Model.TotalAmount</td>
+    </tr>
+
+    <tr>
+        <th>Payment Status</th>
+        <td>@Model.PaymentStatus</td>
+    </tr>
+
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.BillId" class="btn btn-warning">Edit</a>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>
+@functions {
+    private void Write(object value)
+    {
+        throw new NotImplementedException();
+    }
+}

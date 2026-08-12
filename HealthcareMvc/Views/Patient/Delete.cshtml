@@ -1,0 +1,29 @@
+﻿@model HealthcareMVC.Models.PatientVM
+
+<h2>Delete Patient</h2>
+
+<h4>Are you sure?</h4>
+
+<table class="table">
+
+    <tr>
+        <th>Name</th>
+        <td>@Model.Name</td>
+    </tr>
+
+    <tr>
+        <th>Phone</th>
+        <td>@Model.PhoneNumber</td>
+    </tr>
+
+</table>
+
+<form asp-action="Delete">
+
+    <input type="hidden" asp-for="PatientId" />
+
+    <button class="btn btn-danger">Delete</button>
+
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+</form>

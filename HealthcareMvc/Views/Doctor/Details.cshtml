@@ -1,0 +1,140 @@
+﻿@model HealthcareMVC.DTOs.Doctor.DoctorResponseDto
+
+@{
+    ViewData["Title"] = "Doctor Details";
+}
+
+<div class="container mt-4">
+
+    ```
+    <div class="card shadow">
+
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">Doctor Details</h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <!-- Doctor ID -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Doctor ID</label>
+                    <div class="form-control bg-light">
+                        @Model.Id
+                    </div>
+                </div>
+
+                <!-- Doctor Name -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Doctor Name</label>
+                    <div class="form-control bg-light">
+                        @Model.Name
+                    </div>
+                </div>
+
+                <!-- Age -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Age</label>
+                    <div class="form-control bg-light">
+                        @Model.Age
+                    </div>
+                </div>
+
+                <!-- Gender -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Gender</label>
+                    <div class="form-control bg-light">
+                        @Model.Gender
+                    </div>
+                </div>
+
+                <!-- Specialization -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Specialization</label>
+                    <div class="form-control bg-light">
+                        @Model.Specialization
+                    </div>
+                </div>
+
+                <!-- Qualification -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Qualification</label>
+                    <div class="form-control bg-light">
+                        @Model.Qualification
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Experience</label>
+                    <div class="form-control bg-light">
+                        @Model.Experience Years
+                    </div>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Phone Number</label>
+                    <div class="form-control bg-light">
+                        @Model.PhoneNumber
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Email</label>
+                    <div class="form-control bg-light">
+                        @Model.Email
+                    </div>
+                </div>
+
+                <!-- Department -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Department</label>
+                    <div class="form-control bg-light">
+                        @Model.Department
+                    </div>
+                </div>
+
+                <!-- Consultation Fee -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Consultation Fee</label>
+                    <div class="form-control bg-light">
+                        ₹ @Model.ConsultationFee.ToString("N2")
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="col-md-12 mb-3">
+                    <label class="fw-bold">Address</label>
+                    <div class="form-control bg-light" style="height:auto; min-height:60px;">
+                        @Model.Address
+                    </div>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-warning">
+                    Edit
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Back to List
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+    ```
+</div>
